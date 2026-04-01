@@ -51,7 +51,7 @@ def upload_paper(current_user):
         watermark_text = f"CENTER: {center_id} | CODE: {fingerprint}"
         
         # 2. Embed the watermark into the PDF bytes
-        file_data = embed_watermark_text(file_data, watermark_text)
+        file_data = embed_watermark_text(file_data, watermark_text, center_id)
         print(f"Watermark applied: {watermark_text}")
     except Exception as e:
         print(f"Watermarking error: {e}")

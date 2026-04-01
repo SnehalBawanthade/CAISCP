@@ -100,8 +100,9 @@ def decrypt_paper():
 
     center_id = paper.center_id
     watermark = generate_boneh_shaw_fingerprint(center_id, str(paper_id))
+    watermark_text = f"CENTER:{center_id}|CODE:{watermark}"
     try:
-        decrypted_data = embed_watermark_text(decrypted_data, f"WATERMARK:{watermark}")
+        decrypted_data = embed_watermark_text(decrypted_data, watermark_text, center_id)
     except Exception as e:
         print("[Watermarking Error]", e)
 

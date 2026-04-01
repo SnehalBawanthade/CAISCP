@@ -13,9 +13,9 @@ def generate_boneh_shaw_fingerprint(center_id, paper_id, length=16):
     code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=length))
     return code
 
-def embed_watermark_text(pdf_bytes, watermark_text):
+def embed_watermark_text(pdf_bytes, watermark_text, center_id):
     """
-    Embed INVISIBLE watermark text into each page and PDF metadata.
+    Embed INVISIBLE watermark text into each page and PDF metadata, including center_id.
     """
     input_pdf = PdfReader(io.BytesIO(pdf_bytes))
     output_pdf = PdfWriter()
@@ -47,9 +47,11 @@ def embed_watermark_text(pdf_bytes, watermark_text):
         output_pdf.add_page(page)
 
     # --- METADATA STEGANOGRAPHY ---
-    # Add the fingerprint to the internal PDF dictionary
+    # Add the fingerprint and center_id to the internal PDF dictionary
+    normalized_fingerprint = f"CENTER:{center_id}|{watermark_text}"
     output_pdf.add_metadata({
-        '/Fingerprint': watermark_text,
+        '/Fingerprint': normalized_fingerprint,
+        '/CenterID': str(center_id),
         '/Producer': 'Secure Distribution System v1.0',
         '/Author': 'Exam Administration'
     })
